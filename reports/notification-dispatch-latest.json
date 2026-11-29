@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261129-010221",
-  "report_date": "2026-11-28",
+  "run_id": "20261130-010031",
+  "report_date": "2026-11-29",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-11-29T01:12:04+08:00",
+  "generated_at": "2026-11-30T01:10:46+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,56 +13,30 @@
   },
   "events": [
     {
-      "event_id": "mercadolibre_global_selling_docs-02a7c3ae6df0::detail-1",
-      "content_hash": "3d05186dfc0426df0329383c80d9326fb476d2a53dd182e9c88d294eaf185d1a",
-      "platform_code": "mercadolibre",
-      "platform_label": "Mercado Libre",
-      "primary_tag_code": "compliance_policy",
-      "primary_tag_label": "合规/政策",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Mercado Libre 的 Global Selling 审核管理文档于 2026 年 11 月 27 日更新，说明须先定位对应的当地商品、问答或商品评价，再按当地对象 ID 和 ITM、QUE、REV 类型后缀查询当前审核。全球 CBT 商品本身不是审核对象，直接用全球商品 ID 会影响定位。返回的 REASON 用于解释原因，存在 REMEDY 时可向卖家展示补救建议，文档未列独立生效日。",
-      "recommended_action": "在审核查询中先将全球商品映射到当地商品，再构造对应类型的审核引用，按实际响应显示原因和补救建议。",
-      "official_date": "2026-11-27",
-      "change_url": "https://global-selling.mercadolibre.com/devsite/manage-moderations-gs"
-    },
-    {
-      "event_id": "mercadolibre_global_selling_docs-02a7c3ae6df0::detail-2",
-      "content_hash": "f331659ec40eeed494cd1eae30f697cbaeeae4bc76d8318358338095e9423f69",
-      "platform_code": "mercadolibre",
-      "platform_label": "Mercado Libre",
-      "primary_tag_code": "compliance_policy",
-      "primary_tag_label": "合规/政策",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Mercado Libre 于 2026 年 11 月 27 日更新 Global Selling 暂停审核指引，说明可用 status=pending 找到审核中的当地商品，并用当地商品 ID 加 ITM 后缀查询原因及可用的补救建议。该搜索只覆盖文档所述的审核中商品，文档没有定义预防性暂停的专用筛选或恢复请求。集成应按返回内容告知卖家可采取的操作，文档未列独立生效日。",
-      "recommended_action": "按当地商品查询并展示审核原因及实际返回的补救建议，将审核中搜索结果限定在其文档口径内。",
-      "official_date": "2026-11-27",
-      "change_url": "https://global-selling.mercadolibre.com/devsite/paused-moderations-gs"
-    },
-    {
-      "event_id": "mercadolibre_global_selling_docs-02a7c3ae6df0::detail-3",
-      "content_hash": "e44ffbadfee7c340c9d0e2df68752b5c1e40a7253e12f827de5a3f173a4524e4",
-      "platform_code": "mercadolibre",
-      "platform_label": "Mercado Libre",
+      "event_id": "temu_partner_docs-895a44c5621c::detail-1",
+      "content_hash": "c5f1f76e53645ab6b1a3f481173f69df7c78d4c8a1b8574e626be88513ea1b03",
+      "platform_code": "temu",
+      "platform_label": "Temu",
       "primary_tag_code": "listing_product",
       "primary_tag_label": "刊登/商品",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Mercado Libre 于 2026 年 11 月 27 日更新 Global Selling 图片诊断指南，说明在图片关联商品前可检查尺寸过小、文字或标志及水印，并把 REMEDY_SHORT 提示展示给卖家。请求中的图片 URL 与图片 ID 二选一，同时指定商品类目或领域，跨境诊断不提供白底检查。文档未列独立启用日期。",
-      "recommended_action": "在上传图片后、关联商品前调用诊断，校验图片标识二选一及类目或领域必填，并根据结果展示修改提示。",
-      "official_date": "2026-11-27",
-      "change_url": "https://global-selling.mercadolibre.com/devsite/picture-diagnostic-gs"
+      "status": "actionable_today",
+      "ai_summary_zh": "Temu 于 2026 年 11 月 29 日更新本地商品新增接口 temu.local.goods.v2.add 的文档，在错误码表中加入 150011150。该错误表示 SKU 重复，提示包含重复项对应的 goodsId，接入方可以据此定位刊登失败涉及的商品。文档未列独立上线日期。",
+      "recommended_action": "在 V2 新增商品的错误处理里识别 150011150，记录提示中的 goodsId，定位并核对重复 SKU。",
+      "official_date": "2026-11-29",
+      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=91657460a9be4a609df2eef01bc6deef"
     },
     {
-      "event_id": "mercadolibre_global_selling_docs-02a7c3ae6df0::detail-4",
-      "content_hash": "022eaf9c58d109d3646f01024e10e03b084af17ec0a9702ab7e2d482e3873c93",
-      "platform_code": "mercadolibre",
-      "platform_label": "Mercado Libre",
+      "event_id": "temu_partner_docs-895a44c5621c::detail-2",
+      "content_hash": "e0580edaccccfde9061fee148110d0ffb4f8fe41b19cabe55b936aee2338f090",
+      "platform_code": "temu",
+      "platform_label": "Temu",
       "primary_tag_code": "listing_product",
       "primary_tag_label": "刊登/商品",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Mercado Libre 于 2026 年 11 月 27 日更新图片审核指南，建议在关联图片前先诊断，再对已有审核的当地商品查询具体原因、补救建议及图片证据。刊登集成可使用 evidences 的内容区段和命中值定位问题图片，帮助卖家处理审核。文档未列独立生效日。",
-      "recommended_action": "将刊登前诊断与当地商品的审核查询接入对应流程，并按返回的证据、原因和可用补救建议提示卖家。",
-      "official_date": "2026-11-27",
-      "change_url": "https://global-selling.mercadolibre.com/devsite/image-moderations"
+      "status": "actionable_today",
+      "ai_summary_zh": "Temu 于 2026 年 11 月 29 日更新本地商品新增接口 temu.local.goods.v3.add 的错误码表，补充了表示 SKU 重复的 150011150。报错提示提供重复项对应的 goodsId，使用 V3 刊登商品的集成可用该信息排查重复提交或重复 SKU。文档未列独立上线日期。",
+      "recommended_action": "在 V3 刊登链路中识别该错误，根据报错提供的 goodsId 查询对应商品并核对重复 SKU。",
+      "official_date": "2026-11-29",
+      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=f6f78d3f42ca41e59420cc4b7e3be479"
     }
   ]
 }
