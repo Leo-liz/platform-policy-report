@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261201-010031",
-  "report_date": "2026-11-30",
+  "run_id": "20261202-010155",
+  "report_date": "2026-12-01",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-01T01:11:02+08:00",
+  "generated_at": "2026-12-02T01:12:32+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,30 +13,69 @@
   },
   "events": [
     {
-      "event_id": "temu_partner_docs-437ccf8137c5::detail-1",
-      "content_hash": "7d3e4648f54ac52740f5fa8efd007b1bde82fde2fdaf3a4b6bf541cbd75f2625",
-      "platform_code": "temu",
-      "platform_label": "Temu",
-      "primary_tag_code": "listing_product",
-      "primary_tag_label": "刊登/商品",
+      "event_id": "mercadolibre_global_selling_docs-8cf8b429dfbc::detail-1",
+      "content_hash": "f29b2ba8090f98bf3d9f702550cc91d4d3bff106b5822f1167d457895b4a3537",
+      "platform_code": "mercadolibre",
+      "platform_label": "Mercado Libre",
+      "primary_tag_code": "compliance_policy",
+      "primary_tag_label": "合规/政策",
       "status": "actionable_late_discovery",
-      "ai_summary_zh": "本轮发现 Temu 本地商品新增接口 bg.local.goods.add 的文档在 2026 年 11 月 29 日更新，错误码表新增 150011150，用于提示 SKU 重复。报错文字提供重复项的 goodsId，接入方可据此定位涉及的商品并检查 SKU。文档未列独立生效日期。",
-      "recommended_action": "在 bg.local.goods.add 刊登链路识别 150011150，并用该错误返回的 goodsId 定位商品，核对重复 SKU。",
-      "official_date": "2026-11-29",
-      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=645953235e964a23a0320b249ba865af"
+      "ai_summary_zh": "本轮从 Mercado Libre 新增导航发现了 2026 年 11 月 30 日更新的 Global Selling 禁售类目文档。文档说明 GET /categories/prohibited 可以按 CBT 类目 ID 查询，也可以在省略参数时列出至少有一种禁售组合的类目，结果会按卖家适用的目的地国家、经营模式和物流类型分列。同一类目在同一国家的不同组合可能一禁一允，allowed 仅代表通过类目和商品领域检查，品牌、关键词和物流规则仍需单独核对。文档未列独立上线日期。",
+      "recommended_action": "在跨境刊登前，按卖家的目的地、经营模式和物流类型逐一核对类目限制，并继续检查品牌、关键词和物流规则。",
+      "official_date": "2026-11-30",
+      "change_url": "https://global-selling.mercadolibre.com/devsite/prohibited-categories"
     },
     {
-      "event_id": "ozon_seller_api_news-3c0b6ca30925::detail-1",
-      "content_hash": "7381e2102c81fa549233db00093af1ab388b942582e90f9a0712411779d13da6",
+      "event_id": "ozon_seller_api_news-118ba8ba2ec1::detail-1",
+      "content_hash": "d312c1f5eb6acd0feffa0ea63a19a86ff95c40e27614067e9101894ee6924d1b",
       "platform_code": "ozon",
       "platform_label": "Ozon",
+      "primary_tag_code": "other_pending",
+      "primary_tag_label": "其他/待确认",
+      "status": "actionable_today",
+      "ai_summary_zh": "Ozon Seller API 官方频道于 2026 年 12 月 1 日提醒开发者报名参加「商业服务」平台的更新研讨会，该平台原名「应用商店」。公告链接的 Ozon 官方活动页确认，研讨会将于 12 月 10 日莫斯科时间 16:00 举行，议程包括 Device Code Flow 授权、向 OAuth 2.0 迁移及服务卡片规范。活动页未列出上述改动的生效日期，使用旧授权方式的集成可借此核对迁移安排。",
+      "recommended_action": "相关团队可通过 Telegram 公告的官方活动入口报名，会上核对授权迁移安排和旧密钥的适用限制。",
+      "official_date": "2026-12-01",
+      "change_url": "https://t.me/OzonSellerAPI/740"
+    },
+    {
+      "event_id": "shopify_developer_changelog-9fc8220bb609::detail-2",
+      "content_hash": "627f94aa6491a32697431604259e2c4b210f4b41904914ea75c135b99a7b99e7",
+      "platform_code": "shopify",
+      "platform_label": "Shopify",
+      "primary_tag_code": "api_technical",
+      "primary_tag_label": "API/技术",
+      "status": "actionable_today",
+      "ai_summary_zh": "Shopify 的 2027-01 候选版本说明本轮补录四项内容：文件引用 metafield 可存 YouTube 和 Vimeo 视频，RolloutChange.applyResult 可查看最近一次应用的状态、完成时间和错误码，首次尝试前为空。新增 allowStoreCredit 设置可让订阅续费先用商店余额再扣保存的付款方式，既有计划和合同默认为 false，客户账户 API 只读。使用 App Bridge 的管理后台扩展和嵌入应用可发送 App Events，在开发者后台查看日志，事件受频率限制且不用于计费。四个小节标注 2026 年 11 月 18 日至 20 日，归属 2027-01 候选版本。",
+      "recommended_action": "在 2027-01 候选版本按需验证视频引用、发布结果的空值处理、订阅余额开关及后台事件日志。",
+      "official_date": "2026-12-01",
+      "change_url": "https://shopify.dev/changelog/release-notes/2027-01"
+    },
+    {
+      "event_id": "shopify_developer_changelog-9fc8220bb609::detail-3",
+      "content_hash": "5d6b1b6ff7a3edd244ef3c4fcaa8d4edaabe29100e537d7eff5ad3a2e5d925cb",
+      "platform_code": "shopify",
+      "platform_label": "Shopify",
       "primary_tag_code": "account_permission",
       "primary_tag_label": "账号/权限",
       "status": "actionable_today",
-      "ai_summary_zh": "Ozon Seller API 于 2026 年 11 月 30 日发布服务应用认证说明，介绍符合 RFC 6749 的 Client Credentials Flow。应用使用自身的一对凭据进行认证，并以应用身份取得访问令牌，过程中无需卖家参与、浏览器或重定向地址。公告正文未列出独立生效日期。",
-      "recommended_action": "核对服务应用是否需要以自身身份访问接口，如适用，按官方说明检查认证配置及无需卖家跳转的流程。",
-      "official_date": "2026-11-30",
-      "change_url": "https://t.me/OzonSellerAPI/739"
+      "ai_summary_zh": "Shopify 于 2026 年 12 月 1 日公告，所有版本的 GraphQL Admin API 和 Customer Account API 的 displayName 在回退到电子邮件或电话号码时会检查该项数据的访问许可。无许可时返回 •••，不继续尝试下一个值，字段仍不可为 null，且 schema 不变；客户合并错误也会用通用消息替代无权读取的联系方式。依赖这些字段读取联系方式的应用可能因此显示遮蔽值或通用提示，REST Admin API 保持原有行为。",
+      "recommended_action": "检查哪些页面或流程把 displayName 或客户合并错误当作联系方式使用。确需联系方式时申请对应受保护数据权限，其余流程适配 ••• 和通用提示。",
+      "official_date": "2026-12-01",
+      "change_url": "https://shopify.dev/changelog/posts/displayname-no-longer-exposes-unapproved-email-or-phone"
+    },
+    {
+      "event_id": "shopify_developer_changelog-9fc8220bb609::detail-6",
+      "content_hash": "bb93844ef7f3c252f71f8a7677cd8bca6b9268ff2c4b43e3ad4853de44e31290",
+      "platform_code": "shopify",
+      "platform_label": "Shopify",
+      "primary_tag_code": "compliance_policy",
+      "primary_tag_label": "合规/政策",
+      "status": "actionable_today",
+      "ai_summary_zh": "Shopify 安全更新文章本轮修订了网络访问声明的首个截止日，从 2026 年 12 月 1 日推迟到 12 月 8 日，后续截止日仍为 2027 年 1 月 1 日。修订段落明确，在在线商店运行代码的应用须在 shopify.app.toml 的 network_access 中声明 allowed_sources。文章导语仍泛称若干要求自 12 月 1 日起实施，网络访问声明以该项的明确日期为准。",
+      "recommended_action": "核对在线商店应用的 allowed_sources 声明，按正文列出的 12 月 8 日和 1 月 1 日两阶段安排完成检查。",
+      "official_date": "2026-11-19",
+      "change_url": "https://shopify.dev/changelog/blog/app-security-updates-ip-allowlist-due-tomorrow"
     }
   ]
 }
