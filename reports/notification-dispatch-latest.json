@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261206-010154",
-  "report_date": "2026-12-05",
+  "run_id": "20261207-010452",
+  "report_date": "2026-12-06",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-06T01:13:17+08:00",
+  "generated_at": "2026-12-07T01:18:05+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,95 +13,17 @@
   },
   "events": [
     {
-      "event_id": "temu_partner_docs-60814815efb5::detail-1",
-      "content_hash": "e53a0e5448244471b89eaf26761e306d3593c5b6a86b5b43160b2e8e1f6f445b",
-      "platform_code": "temu",
-      "platform_label": "Temu",
-      "primary_tag_code": "logistics_fulfillment",
-      "primary_tag_label": "物流/履约",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Temu 在标为 2026 年 12 月 3 日更新的 bg.logistics.shipment.update 文档中新增错误码 120018097，说明包裹数量不得超过 200。使用该接口创建物流订单或失败后重下单的卖家，需要在提交前检查包裹数量上限。",
-      "recommended_action": "检查 bg.logistics.shipment.update 的包裹计数校验，避免提交超过 200 个包裹的请求，并为错误码 120018097 增加明确提示。",
-      "official_date": "2026-12-03",
-      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=43a8da366d5847b9a7faf13915ce57d6"
-    },
-    {
-      "event_id": "ozon_seller_api_news-5ffbfcf1ba08::detail-1",
-      "content_hash": "48437cab7a85c41fd2664e3c2b3937eaeec7c636472fecbdf7178e00ca30118d",
-      "platform_code": "ozon",
-      "platform_label": "Ozon",
-      "primary_tag_code": "logistics_fulfillment",
-      "primary_tag_label": "物流/履约",
-      "status": "actionable_today",
-      "ai_summary_zh": "Ozon 于 2026 年 12 月 5 日发布标注为 12 月 4 日的接口更新，将 /v2/delivery/checkout 请求中的配送坐标、经纬度和商品列表标为必填。商品列表中的 offer_id、quantity 和 sku 也被标为必填，缺少这些字段的请求需检查兼容性。",
-      "recommended_action": "检查 /v2/delivery/checkout 请求构造与参数校验，补齐配送坐标和商品字段并验证实际调用。",
-      "official_date": "2026-12-05",
-      "change_url": "https://t.me/OzonSellerAPI/746"
-    },
-    {
-      "event_id": "ozon_seller_api_news-5ffbfcf1ba08::detail-2",
-      "content_hash": "135e755620c0bfc4591b36402a859290d0a953fcf119c01971e091b18443e33c",
-      "platform_code": "ozon",
-      "platform_label": "Ozon",
-      "primary_tag_code": "finance_settlement",
-      "primary_tag_label": "财务/结算",
-      "status": "actionable_today",
-      "ai_summary_zh": "Ozon 于 2026 年 12 月 5 日发布修订说明，补充公告称旧现金流接口 /v1/finance/cash-flow-statement/list 将停用，并指定 /v1/finance/balance 为替代，后者已从 Beta 移入正式文档。正文把现金流接口停用日写为 2026 年 2 月 3 日，早于公告日期，实际期限需向平台确认。此次修订还更新了 FBP 订单详情与列表的状态参数说明。",
-      "recommended_action": "核对旧现金流接口的使用情况，向 Ozon 确认停用日期并验证余额接口。使用 FBP 接口的团队核对新版状态字段说明。",
-      "official_date": "2026-12-05",
-      "change_url": "https://t.me/OzonSellerAPI/745"
-    },
-    {
-      "event_id": "shopify_developer_changelog-d771700ca2a0::detail-3",
-      "content_hash": "74298ebb17230b6fb5bcc2fecafbbb5697300e7b971a29bc0a04b4eeeb5ae862",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
-      "primary_tag_code": "compliance_policy",
-      "primary_tag_label": "合规/政策",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Shopify 在 2026 年 12 月 4 日宣布，店面应用可在 shopify.app.toml 的 allowed_sources 中登记共享存储主机上的路径式存储桶地址，覆盖 Amazon S3、Google Cloud Storage 和 Cloud Storage for Firebase。路径需在存储桶名称后加斜杠。店面代码若从共享主机加载文件，可在声明中补录所用桶路径。",
-      "recommended_action": "检查店面应用是否使用这些共享存储主机，为实际使用的桶添加以斜杠结尾的路径，并部署新应用版本。",
-      "official_date": "2026-12-04",
-      "change_url": "https://shopify.dev/changelog/posts/allowed_sources-now-supports-bucket-paths-for-shared-storage-hosts"
-    },
-    {
-      "event_id": "shopify_developer_changelog-d771700ca2a0::detail-4",
-      "content_hash": "c3500184466bb44e44f56886e3216f28dbc3cb1a5f2502cbd4fec1c80bcee60e",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
-      "primary_tag_code": "logistics_fulfillment",
-      "primary_tag_label": "物流/履约",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Shopify 在 2026 年 12 月 4 日宣布，Catalog API 的 search_catalog、lookup_catalog 和 get_product 为实物商品规格增加 fulfillment 字段，最多返回两个代表性配送方案及预计运费和可用的送达日期。送达日期需要传入邮编，且商家已启用预计送达日期。结账金额仍以结账时为准，缺少该字段表示运费未知。",
-      "recommended_action": "如需展示预计配送信息，在 filters.ships_to 中传入国家、地区和邮编，兼容 fulfillment 缺失，并以结账价格作为最终运费。",
-      "official_date": "2026-12-04",
-      "change_url": "https://shopify.dev/changelog/posts/catalog-api-returns-shipping-prices-and-delivery"
-    },
-    {
-      "event_id": "shopify_developer_changelog-d771700ca2a0::detail-8",
-      "content_hash": "aa84fe16381e2b68724654c77c642c71fc901d96a7e3bafc78f62ef9054ff04d",
+      "event_id": "shopify_developer_changelog-35e892db19a0::detail-1",
+      "content_hash": "af953b378b308bbdac42acd131b316cb9c85b841c62da9d1a7de1affc5c812b7",
       "platform_code": "shopify",
       "platform_label": "Shopify",
       "primary_tag_code": "account_permission",
       "primary_tag_label": "账号/权限",
       "status": "actionable_late_discovery",
-      "ai_summary_zh": "Shopify 在 2026 年 12 月 4 日宣布，商家可在客户首次登录客户账户时，将其跳转到可选的资料表单。所选表单在提交或跳过后应按收到的 return_to 返回，且仅接受店铺域名上的 HTTPS 地址，答案须保存到已登录客户。此跳转链接自首次登录起有效一小时，结账时的登录不触发此流程。",
-      "recommended_action": "为首次登录流程提供表单的应用应校验 return_to 的协议和店铺域名，验证提交与跳过路径，并将答案关联到当前登录客户。",
-      "official_date": "2026-12-04",
-      "change_url": "https://shopify.dev/changelog/posts/first-sign-in-form-redirect-and-return_to-parameter-for-customer-accounts"
-    },
-    {
-      "event_id": "walmart_marketplace_whats_new-0115e618e697::detail-1",
-      "content_hash": "166baa6a693bc03bfa61e6b49f148f016e7a696d5ceea57d9d87ec8c5c192167",
-      "platform_code": "walmart",
-      "platform_label": "Walmart",
-      "primary_tag_code": "logistics_fulfillment",
-      "primary_tag_label": "物流/履约",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Walmart Marketplace 在 2026 年 12 月 4 日发布的更新说明中列明，Ship With Walmart 自 12 月 1 日起新增 UPS 作为 carrierName 的可选承运商。当前受支持的值为 FedEx、USPS 和 UPS，使用该字段的应用可在承运商映射中加入 UPS。",
-      "recommended_action": "核对 carrierName 的校验和承运商映射，按需加入 UPS 并验证发货流程。",
-      "official_date": "2026-12-04",
-      "change_url": "https://developer.walmart.com/us-marketplace/changelog/december-4-2026-release.md"
+      "ai_summary_zh": "Shopify 于 2026 年 12 月 5 日宣布，合作伙伴可在 Dev Dashboard 将已通过自定义分发安装的应用转给商家的组织，应用保留现有集成配置和数据。转让须由目标组织所有者在 7 天内接受，转让后原合作伙伴失去管理权限，目标组织之外的店铺会自动卸载该应用。部分店铺可能受套餐限制而失去受保护客户数据的访问权限，转让界面会提前列出受影响的店铺和权限。",
+      "recommended_action": "计划移交自定义应用时，先核对目标组织、店铺范围和客户数据权限提示，再通知目标组织所有者在 7 天内确认。",
+      "official_date": "2026-12-05",
+      "change_url": "https://shopify.dev/changelog/posts/transfer-custom-apps-to-merchant-organizations"
     }
   ]
 }
