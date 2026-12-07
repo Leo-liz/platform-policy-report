@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261207-010452",
-  "report_date": "2026-12-06",
+  "run_id": "20261208-010042",
+  "report_date": "2026-12-07",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-07T01:18:05+08:00",
+  "generated_at": "2026-12-08T01:10:44+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,17 +13,30 @@
   },
   "events": [
     {
-      "event_id": "shopify_developer_changelog-35e892db19a0::detail-1",
-      "content_hash": "af953b378b308bbdac42acd131b316cb9c85b841c62da9d1a7de1affc5c812b7",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
-      "primary_tag_code": "account_permission",
-      "primary_tag_label": "账号/权限",
-      "status": "actionable_late_discovery",
-      "ai_summary_zh": "Shopify 于 2026 年 12 月 5 日宣布，合作伙伴可在 Dev Dashboard 将已通过自定义分发安装的应用转给商家的组织，应用保留现有集成配置和数据。转让须由目标组织所有者在 7 天内接受，转让后原合作伙伴失去管理权限，目标组织之外的店铺会自动卸载该应用。部分店铺可能受套餐限制而失去受保护客户数据的访问权限，转让界面会提前列出受影响的店铺和权限。",
-      "recommended_action": "计划移交自定义应用时，先核对目标组织、店铺范围和客户数据权限提示，再通知目标组织所有者在 7 天内确认。",
-      "official_date": "2026-12-05",
-      "change_url": "https://shopify.dev/changelog/posts/transfer-custom-apps-to-merchant-organizations"
+      "event_id": "aliexpress_open_announcements-06a0d8a5294b::detail-1",
+      "content_hash": "496b78bd9c66a5ab7f2f99a7689167725bd9588fd5c7b313e79e0aa91e0f0a62",
+      "platform_code": "aliexpress",
+      "platform_label": "AliExpress",
+      "primary_tag_code": "logistics_fulfillment",
+      "primary_tag_label": "物流/履约",
+      "status": "actionable_today",
+      "ai_summary_zh": "速卖通在 2026 年 12 月 7 日更新不可达退件技术手册，明确退回中国大陆的方案仍在梳理，尚无上线时间。现阶段适用的 POP 物流线路仍支持退回香港或弃货，选择退回香港时必须提供有效的香港退回地址。接入方需按当前实际支持的退件选项处理创建物流单请求。",
+      "recommended_action": "核对三条适用物流线路的退件选项和香港地址校验，暂缓向商家开放退回大陆选项，等待官方确认上线时间。",
+      "official_date": "2026-12-07",
+      "change_url": "https://open.aliexpress.com/announcement/index.htm#/announcement/detail?id=7858&entitle=%E4%B8%8D%E5%8F%AF%E8%BE%BE%E9%80%80%E4%BB%B6%E4%BA%8C%E6%9C%9F-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C&queryid=129&cntitle=%E4%B8%8D%E5%8F%AF%E8%BE%BE%E9%80%80%E4%BB%B6%E4%BA%8C%E6%9C%9F-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C"
+    },
+    {
+      "event_id": "temu_partner_docs-35da2daddd9c::detail-1",
+      "content_hash": "9ca654a16718e5e6eeeaa6f9ca05e49088e2031068be54256a288660fc58c3db",
+      "platform_code": "temu",
+      "platform_label": "Temu",
+      "primary_tag_code": "listing_product",
+      "primary_tag_label": "刊登/商品",
+      "status": "actionable_today",
+      "ai_summary_zh": "Temu 在标注为 2026 年 12 月 7 日更新的本地商品创建接口文档中新增了两条类目相关错误码。150010261 表示推荐类目不可销售，150010260 表示未推荐到类目，文档要求补全商品名称后重试。刊登系统可据此给卖家区分两种错误提示。",
+      "recommended_action": "在本地商品创建接口中处理 150010261 和 150010260，分别提示检查可售类目，以及补全商品名称后重试。",
+      "official_date": "2026-12-07",
+      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=91657460a9be4a609df2eef01bc6deef"
     }
   ]
 }
