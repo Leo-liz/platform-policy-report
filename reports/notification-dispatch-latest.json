@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261208-010042",
-  "report_date": "2026-12-07",
+  "run_id": "20261209-010424",
+  "report_date": "2026-12-08",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-08T01:10:44+08:00",
+  "generated_at": "2026-12-09T01:14:06+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,30 +13,43 @@
   },
   "events": [
     {
-      "event_id": "aliexpress_open_announcements-06a0d8a5294b::detail-1",
-      "content_hash": "496b78bd9c66a5ab7f2f99a7689167725bd9588fd5c7b313e79e0aa91e0f0a62",
-      "platform_code": "aliexpress",
-      "platform_label": "AliExpress",
-      "primary_tag_code": "logistics_fulfillment",
-      "primary_tag_label": "物流/履约",
-      "status": "actionable_today",
-      "ai_summary_zh": "速卖通在 2026 年 12 月 7 日更新不可达退件技术手册，明确退回中国大陆的方案仍在梳理，尚无上线时间。现阶段适用的 POP 物流线路仍支持退回香港或弃货，选择退回香港时必须提供有效的香港退回地址。接入方需按当前实际支持的退件选项处理创建物流单请求。",
-      "recommended_action": "核对三条适用物流线路的退件选项和香港地址校验，暂缓向商家开放退回大陆选项，等待官方确认上线时间。",
+      "event_id": "mercadolibre_global_selling_docs-e3a431cf695c::detail-1",
+      "content_hash": "553cf857c66183996707ee31e3e76168aa2f2d583b5ecf70f2b096851652ec4b",
+      "platform_code": "mercadolibre",
+      "platform_label": "Mercado Libre",
+      "primary_tag_code": "account_permission",
+      "primary_tag_label": "账号/权限",
+      "status": "actionable_late_discovery",
+      "ai_summary_zh": "Mercado Libre 在 2026 年 12 月 7 日更新 Global Selling 授权文档，说明发起卖家授权时可选填 scope，按需请求应用已启用的指定权限。参数只传一次，权限标识用空格分隔，文档补充了与 PKCE 同用时的链接示例。省略 scope 时，授权请求会包含分配给应用的所有权限。",
+      "recommended_action": "需要按权限发起授权的接入方，核对应用已启用的标识，并测试 scope 与 PKCE 同用及省略 scope 时的授权结果。",
       "official_date": "2026-12-07",
-      "change_url": "https://open.aliexpress.com/announcement/index.htm#/announcement/detail?id=7858&entitle=%E4%B8%8D%E5%8F%AF%E8%BE%BE%E9%80%80%E4%BB%B6%E4%BA%8C%E6%9C%9F-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C&queryid=129&cntitle=%E4%B8%8D%E5%8F%AF%E8%BE%BE%E9%80%80%E4%BB%B6%E4%BA%8C%E6%9C%9F-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C"
+      "change_url": "https://global-selling.mercadolibre.com/devsite/authentication-and-authorization-global-selling"
     },
     {
-      "event_id": "temu_partner_docs-35da2daddd9c::detail-1",
-      "content_hash": "9ca654a16718e5e6eeeaa6f9ca05e49088e2031068be54256a288660fc58c3db",
+      "event_id": "temu_partner_docs-0d98c4cc818b::detail-1",
+      "content_hash": "f70bac234fe7a5938dca8d5936eea1e3adddbccb77db155969386bf4096ac80a",
       "platform_code": "temu",
       "platform_label": "Temu",
-      "primary_tag_code": "listing_product",
-      "primary_tag_label": "刊登/商品",
-      "status": "actionable_today",
-      "ai_summary_zh": "Temu 在标注为 2026 年 12 月 7 日更新的本地商品创建接口文档中新增了两条类目相关错误码。150010261 表示推荐类目不可销售，150010260 表示未推荐到类目，文档要求补全商品名称后重试。刊登系统可据此给卖家区分两种错误提示。",
-      "recommended_action": "在本地商品创建接口中处理 150010261 和 150010260，分别提示检查可售类目，以及补全商品名称后重试。",
+      "primary_tag_code": "order",
+      "primary_tag_label": "订单",
+      "status": "actionable_late_discovery",
+      "ai_summary_zh": "Temu 在标注为 2026 年 12 月 7 日更新的商家取消申诉接口文档中，新增凭证链接列表无效的错误码 120050005。出现该错误时，接入方需要通过 Partner Platform 的商品素材上传入口提交证明材料，再把生成的链接写入 proofUrlList 后重试。",
+      "recommended_action": "处理错误码 120050005 时，提示先通过商品素材上传入口生成证明链接，替换无效的 proofUrlList 值后重试。",
       "official_date": "2026-12-07",
-      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=91657460a9be4a609df2eef01bc6deef"
+      "change_url": "https://partner-us.temu.com/documentation?menu_code=fb16b05f7a904765aac4af3a24b87d4a&sub_menu_code=1f32105635144e479a2be2688294a5d6"
+    },
+    {
+      "event_id": "shopify_developer_changelog-fa92ab981bbe::detail-1",
+      "content_hash": "95db139c8572ff049ec6e170fddc5a745e63560d239df70567e4a1f46483cb66",
+      "platform_code": "shopify",
+      "platform_label": "Shopify",
+      "primary_tag_code": "account_permission",
+      "primary_tag_label": "账号/权限",
+      "status": "actionable_today",
+      "ai_summary_zh": "自 2026 年 12 月 8 日起，Shopify App Management API 停止向应用访问受限的服务账号返回应用客户端密钥和凭证刷新令牌，并拒绝此类账号发起的凭证或公钥变更。依赖这些凭证运行 app execute、app bulk、app graphiql 等命令的 CI 任务和脚本会失败，部署、发布和查询版本仍可运行。已登录的开发者账号可继续执行受影响的命令。",
+      "recommended_action": "盘点使用服务账号运行受影响命令的任务，升级到 Shopify CLI 5.1 或 4.9.6，并逐项在开发店验证。本地运行受影响命令时按公告改由开发者登录。",
+      "official_date": "2026-12-08",
+      "change_url": "https://shopify.dev/changelog/posts/service-account-tokens-no-longer-receive-app-client-secrets"
     }
   ]
 }
