@@ -1,10 +1,21 @@
 {
-  "latest_run_id": "20261219-010150",
-  "latest_run_date": "2026-12-19",
-  "latest_report_date": "2026-12-18",
-  "target_date": "2026-12-18",
+  "latest_run_id": "20261220-010255",
+  "latest_run_date": "2026-12-20",
+  "latest_report_date": "2026-12-19",
+  "target_date": "2026-12-19",
   "latest_path": "latest.html",
   "runs": [
+    {
+      "run_id": "20261220-010255",
+      "run_date": "2026-12-20",
+      "report_date": "2026-12-19",
+      "target_date": "2026-12-19",
+      "path": "html_report_20261219.html",
+      "source_kind": "codex_ai",
+      "ai_provider": "codex_builtin_postprocess",
+      "ai_model": "current_codex_thread",
+      "ai_generated_count": 3
+    },
     {
       "run_id": "20261219-010150",
       "run_date": "2026-12-19",
