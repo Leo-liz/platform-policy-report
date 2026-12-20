@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "run_id": "20261221-010227",
+  "report_date": "2026-12-20",
+  "generated_at": "2026-12-20T17:14:23.264Z",
+  "source": "verified_dingtalk_dispatch_snapshot",
+  "events": [
+    {
+      "event_id": "tiktok_shop_changelog-f578c085cc92::detail-1",
+      "content_hash": "1834ed41a4a9debe9b04887e491cd68654090daabfe6ae15453dcb23fd921e36",
+      "owners": [
+        {
+          "display_name": "曾春文",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:18 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "连雄山",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:10 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "廖庆磊",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:15 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "林哲",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:07 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "刘攀",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:12 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "马晓洪",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:23 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "徐竹凤",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:20 GMT+0000 (Coordinated Universal Time)"
+        },
+        {
+          "display_name": "张蕾",
+          "notification_status": "delivered",
+          "notified_at": "Sun Dec 20 2026 17:14:04 GMT+0000 (Coordinated Universal Time)"
+        }
+      ]
+    }
+  ]
+}
