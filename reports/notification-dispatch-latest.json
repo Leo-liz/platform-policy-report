@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261220-010255",
-  "report_date": "2026-12-19",
+  "run_id": "20261221-010227",
+  "report_date": "2026-12-20",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-20T01:16:49+08:00",
+  "generated_at": "2026-12-21T01:13:26+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,43 +13,17 @@
   },
   "events": [
     {
-      "event_id": "shopee_open_platform_announcements-5d48449be235::detail-1",
-      "content_hash": "68fe57bb86447bb63d43cda7ce55dbde7832d84e7bd588cd5c94c29d81168bb5",
-      "platform_code": "shopee",
-      "platform_label": "Shopee",
-      "primary_tag_code": "api_technical",
-      "primary_tag_label": "API/技术",
+      "event_id": "tiktok_shop_changelog-f578c085cc92::detail-1",
+      "content_hash": "1834ed41a4a9debe9b04887e491cd68654090daabfe6ae15453dcb23fd921e36",
+      "platform_code": "tiktok_shop",
+      "platform_label": "TikTok Shop",
+      "primary_tag_code": "listing_product",
+      "primary_tag_label": "刊登/商品",
       "status": "actionable_today",
-      "ai_summary_zh": "据 Shopee 12 月 19 日公告，新加坡店铺自 12 月 15 日起可通过接口查询、移除或恢复商品详情页的联盟推荐视频，操作会影响该视频关联的全部本店商品。上传目标比例为 1∶1 且原图超出容差的普通商品图时，若未指定 proc_mode，默认补白将持续至 2027 年 1 月 17 日，1 月 18 日起逐步改为裁剪，1 月 25 日全面切换。",
-      "recommended_action": "移除或恢复视频前先核对关联商品和操作资格。需要保留完整画面的上传流程应显式传入 proc_mode=padding，并核对响应中的实际处理模式。",
-      "official_date": "2026-12-19",
-      "change_url": "https://open.shopee.com/announcements/1685?category=55&is_top=false"
-    },
-    {
-      "event_id": "shopee_open_platform_announcements-5d48449be235::detail-2",
-      "content_hash": "58e43bcb5dd7853884456ecbbb74c3ed7d456fc9ec17db99fb41c684bf560e3c",
-      "platform_code": "shopee",
-      "platform_label": "Shopee",
-      "primary_tag_code": "compliance_policy",
-      "primary_tag_label": "合规/政策",
-      "status": "actionable_today",
-      "ai_summary_zh": "Shopee 12 月 19 日公告要求，自 2027 年 1 月 1 日起，巴西 Turbo 渠道 90011、90012 和 90026 必须在安排发货前上传电子发票（NF-e）。届时即使订单在 12 月生成，也须按新要求处理，发票金额校验适用于所有渠道。",
-      "recommended_action": "将三个 Turbo 渠道的发票上传步骤放在安排发货之前，按平台的发票总额校验说明核对金额计算，并覆盖跨年订单。",
-      "official_date": "2026-12-19",
-      "change_url": "https://open.shopee.com/announcements/1686?category=55&is_top=false"
-    },
-    {
-      "event_id": "shopify_developer_changelog-ef603826a1df::detail-4",
-      "content_hash": "2832192c3f935b3a0075a72aecee2f378999f3eb440dd6bff06d5068611e2bbb",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
-      "primary_tag_code": "account_permission",
-      "primary_tag_label": "账号/权限",
-      "status": "actionable_today",
-      "ai_summary_zh": "Shopify 12 月 18 日公告将 write_market_metafields 的写入范围限于应用自有的市场元字段及定义，写入商家自有命名空间须具备 write_markets 权限。metafieldsSet 批次中只要有一项市场写入被拒，整批就会失败。已在线使用自定义命名空间的应用会收到邮件，执行限制前至少有 30 天迁移期。",
-      "recommended_action": "按通知邮件中的期限排查市场元字段写入。将应用自有数据分阶段迁到 $app 并同步调整读取逻辑，需要保留商家命名空间时申请 write_markets 权限。",
-      "official_date": "2026-12-18",
-      "change_url": "https://shopify.dev/changelog/posts/write_market_metafields-scope-restricted-to-app-owned-market-metafields"
+      "ai_summary_zh": "TikTok Shop 12 月 20 日公告确认，商品诊断与优化接口已支持在 size_charts 数组中为同一商品提交多张尺码表，例如套装可分别提交上衣和裤子的尺码表。原有的单表字段 size_chart 仍可使用，接口版本和响应结构保持不变，已授权应用无需重新授权。",
+      "recommended_action": "需要多张尺码表时，在请求模型中加入可选数组 size_charts，每项传入字符串类型的 template.id，并同步更新请求校验。仅使用单张尺码表的应用无需改动。",
+      "official_date": "2026-12-20",
+      "change_url": "https://partner.tiktokshop.com/docv2/page/y3gkce72"
     }
   ]
 }
