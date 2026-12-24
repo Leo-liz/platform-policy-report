@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "run_id": "20261223-010228",
-  "report_date": "2026-12-22",
+  "run_id": "20261225-010444",
+  "report_date": "2026-12-24",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-23T01:13:46+08:00",
+  "generated_at": "2026-12-25T01:20:12+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
@@ -13,30 +13,69 @@
   },
   "events": [
     {
-      "event_id": "shopify_developer_changelog-6d5f60864794::detail-3",
-      "content_hash": "981ae80e71aa3285edb209bc7536bef01402f039dfbd20a9833fc24dad8c9f85",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
+      "event_id": "ebay_updates-7517fb4a7e6f::detail-1",
+      "content_hash": "157da182eadf6cd8be9095f9922932338a5c39f8e2b2fe0923187089c1d7444b",
+      "platform_code": "ebay",
+      "platform_label": "eBay",
       "primary_tag_code": "account_permission",
       "primary_tag_label": "账号/权限",
       "status": "actionable_today",
-      "ai_summary_zh": "自 2027 年 2 月 1 日起，Shopify 所有版本的 REST Admin API 在创建礼品卡时指定客户或收件人、更新礼品卡时传入 customer_id，均须具备 write_customers 和相应的员工操作权限。缺少权限会返回 403，更新时清空客户或原样回传其编号也会触发校验。不传两个关联字段时，仍可使用 write_gift_cards 创建或更新礼品卡。",
-      "recommended_action": "需要绑定客户或收件人的应用应在 2027 年 2 月 1 日前申请 write_customers 并取得商家批准，同时核对员工权限。无需绑定时，在创建和更新请求（包括全量 PUT 请求）中省略客户编号和礼品卡收件人编号。",
-      "official_date": "2026-12-22",
-      "change_url": "https://shopify.dev/changelog/posts/rest-admin-api-gift-card-customer-assignments-will-require-write_customers-starting-february-1-2027"
+      "ai_summary_zh": "eBay 将于 2027 年 1 月 5 日限制澳大利亚站 GetItem 的车辆适配数据访问。卖家及其授权服务商仍可读取卖家提供的数据，接口不会返回 FPA 自动补充的数据。符合条件的刊登将于 1 月 12 日启用 FPA 自动补充。",
+      "recommended_action": "检查 GetItem 数据存储、同步和重新刊登逻辑，确认授权范围，并核对卖家提供的品牌及制造商零件编号。",
+      "official_date": "2026-12-24",
+      "change_url": "https://www.ebay.cn/newcms/d_updates/126"
     },
     {
-      "event_id": "shopify_developer_changelog-6d5f60864794::detail-4",
-      "content_hash": "67a111a65d67775b9dad34e2f0e335b9d3c359ede17947541e69be0b292be1ac",
-      "platform_code": "shopify",
-      "platform_label": "Shopify",
-      "primary_tag_code": "inventory",
-      "primary_tag_label": "库存",
+      "event_id": "ebay_updates-7517fb4a7e6f::detail-2",
+      "content_hash": "d8d129341b07b89076bb65743ebcc0c5373388f47a7de15458f9517bb658a86e",
+      "platform_code": "ebay",
+      "platform_label": "eBay",
+      "primary_tag_code": "listing_product",
+      "primary_tag_label": "刊登/商品",
       "status": "actionable_today",
-      "ai_summary_zh": "Shopify 将从 GraphQL Admin API 2027-04 版（版本日期为 2027 年 4 月 1 日）起，在四个库存写入接口中校验 referenceDocumentUri 和 ledgerDocumentUri。任一 URI 超过 255 个字符，整次请求都会报错，库存不会变动。此前版本仍接受超长 URI，但可能截断内容，影响库存历史记录的读取。",
-      "recommended_action": "升级前检查 API 健康报告和请求日志，改用短批次编号，将每个 URI 控制在 255 个字符以内。在开发店铺用 2027-04 版本验证 userErrors 为空且库存历史可见。",
-      "official_date": "2026-12-22",
-      "change_url": "https://shopify.dev/changelog/posts/inventory-mutations-reject-document-uris-longer-than-255-characters"
+      "ai_summary_zh": "eBay 将从 2027 年 3 月上旬要求单枚硬币刊登填写结构化物品状况详情。缺少必填详情的刊登可能被隐藏，或无法修改和重新刊登，相关 API 请求也可能报错。纸币、复制硬币和多件商品类目不适用。",
+      "recommended_action": "调用 getItemConditionPolicies 确认适用类目，补齐评级或未评级状况详情，测试警告和错误处理并迁移现有刊登。",
+      "official_date": "2026-12-24",
+      "change_url": "https://www.ebay.cn/newcms/d_updates/125"
+    },
+    {
+      "event_id": "aliexpress_open_announcements-90d1cba95c2a::detail-1",
+      "content_hash": "ab0ce41cd6bd99574a59ea222d1b204cd244798546ffbae5bba43d27431f5525",
+      "platform_code": "aliexpress",
+      "platform_label": "AliExpress",
+      "primary_tag_code": "api_technical",
+      "primary_tag_label": "API/技术",
+      "status": "actionable_today",
+      "ai_summary_zh": "AliExpress 公布天猫出海、预计费和仓地址名称字段的接入说明，相关接口能力已上线。预计费接口增加费用及币种等字段，仓地址接口返回地址名称。未接入这些能力的 ERP 将影响商家拓展业务、比较线路费用和匹配地址。",
+      "recommended_action": "按业务模式接入对应预计费和地址接口，处理费用明细、币种与地址名称字段，并验证线路比价。",
+      "official_date": "2026-12-24",
+      "change_url": "https://open.aliexpress.com/announcement/index.htm#/announcement/detail?id=17433&entitle=%E5%A4%A9%E7%8C%AB%E5%87%BA%E6%B5%B7%26%E9%A2%84%E8%AE%A1%E8%B4%B9%26%E5%9C%B0%E5%9D%80%E5%AD%97%E6%AE%B5%E5%A4%96%E9%9C%B2%E9%A1%B9%E7%9B%AE-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C&queryid=129&cntitle=%E5%A4%A9%E7%8C%AB%E5%87%BA%E6%B5%B7%26%E9%A2%84%E8%AE%A1%E8%B4%B9%26%E5%9C%B0%E5%9D%80%E5%AD%97%E6%AE%B5%E5%A4%96%E9%9C%B2%E9%A1%B9%E7%9B%AE-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C"
+    },
+    {
+      "event_id": "aliexpress_open_announcements-90d1cba95c2a::detail-7",
+      "content_hash": "9943b84221c6bab6f190208009c156338b649a141f8a07b90a43d3b464dbbbd1",
+      "platform_code": "aliexpress",
+      "platform_label": "AliExpress",
+      "primary_tag_code": "compliance_policy",
+      "primary_tag_label": "合规/政策",
+      "status": "actionable_today",
+      "ai_summary_zh": "AliExpress 国别发品手册说明，商品须通过国别资质审核后才能在对应国家上架。公告要求 ISV 于 12 月 29 日完成开发，未完成时从次年 1 月 26 日起报错。新发商品需提交可售国家，并按资质接口返回的标识完成上传和提交。",
+      "recommended_action": "按手册接入可售国家和资质查询、上传、提交流程，原样传递资质标识，验证灰度报错并检查存量商品。",
+      "official_date": "2026-12-09",
+      "change_url": "https://open.aliexpress.com/announcement/index.htm#/announcement/detail?id=12491&entitle=%E5%9B%BD%E5%88%AB%E5%8F%91%E5%93%81%E3%80%81%E5%9B%BD%E5%88%AB%E4%B8%8A%E6%9E%B6%E5%90%88%E8%A7%84%E5%89%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C&queryid=129&cntitle=%E5%9B%BD%E5%88%AB%E5%8F%91%E5%93%81%E3%80%81%E5%9B%BD%E5%88%AB%E4%B8%8A%E6%9E%B6%E5%90%88%E8%A7%84%E5%89%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE-ISV%E6%8A%80%E6%9C%AF%E6%89%8B%E5%86%8C"
+    },
+    {
+      "event_id": "tiktok_shop_changelog-c50acf32ae22::detail-1",
+      "content_hash": "2bffdbf92eb0701c66be4639d0001eaa4de83eccabe5715f93ffdf79fd949a6c",
+      "platform_code": "tiktok_shop",
+      "platform_label": "TikTok Shop",
+      "primary_tag_code": "account_permission",
+      "primary_tag_label": "账号/权限",
+      "status": "actionable_late_discovery",
+      "ai_summary_zh": "TikTok Shop 自 2026 年 12 月 23 日起对各市场订单和履约接口的买家个人信息实行独立字段授权。新应用未获授权时，姓名、电话、地址和邮箱等字段会被掩码，接口仍可能返回成功。已有有效权限的线上应用在过渡期内保留明文访问。",
+      "recommended_action": "在 Partner Center 核对应用的客户信息访问权限，按需申请授权，并测试掩码、空值和成功响应下的履约处理。",
+      "official_date": "2026-12-23",
+      "change_url": "https://partner.tiktokshop.com/docv2/page/a1v315xs"
     }
   ]
 }
