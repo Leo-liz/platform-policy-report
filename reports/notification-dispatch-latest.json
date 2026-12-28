@@ -1,15 +1,94 @@
 {
   "schema_version": 1,
-  "run_id": "20261228-010435",
-  "report_date": "2026-12-27",
+  "run_id": "20261229-010028",
+  "report_date": "2026-12-28",
   "report_url": "https://leo-liz.github.io/platform-policy-report/reports/latest.html",
   "taxonomy_version": "2026-08-22",
-  "generated_at": "2026-12-28T01:17:59+08:00",
+  "generated_at": "2026-12-29T01:13:54+08:00",
   "ai": {
     "provider": "codex_builtin_postprocess",
     "model": "current_codex_thread",
     "summary_schema_version": 11,
     "evidence_validated": true
   },
-  "events": []
+  "events": [
+    {
+      "event_id": "shopee_open_platform_announcements-b2ee94a893e3::detail-1",
+      "content_hash": "8f7cf1d9d99d016351ca0e6548a3752fb0b67c920c2cc2810d45c47aac46a9f2",
+      "platform_code": "shopee",
+      "platform_label": "Shopee",
+      "primary_tag_code": "finance_settlement",
+      "primary_tag_label": "财务/结算",
+      "status": "actionable_today",
+      "ai_summary_zh": "Shopee 在 12 月 28 日预告，阿根廷跨境业务计划于 2027 年 1 月上旬逐步改为卖家用 USD 定价与结算，买家仍以 ARS 查看价格和支付，SIP 店铺不在范围内。详细业务规则和 OpenAPI 变更将另行公布。巴西 FBS 多 CNPJ 已上线，商家可查询关联税号，并按 CNPJ 生成收入报表用于分支机构对账。",
+      "recommended_action": "为阿根廷业务预留 1 月的开发和联调资源，跟进后续公告。巴西 FBS 集成可用 v2.payment.get_cnpj_list 查询税号，再用 cnpj 参数核对分支收入。",
+      "official_date": "2026-12-28",
+      "change_url": "https://open.shopee.com/announcements/1692?category=55&is_top=false"
+    },
+    {
+      "event_id": "ozon_seller_api_news-1570a9e20a86::detail-1",
+      "content_hash": "f79b019672537dbef6c5347ed0792a27aa6a3d1630e6951e195f1d060bf1a1de",
+      "platform_code": "ozon",
+      "platform_label": "Ozon",
+      "primary_tag_code": "api_technical",
+      "primary_tag_label": "API/技术",
+      "status": "actionable_today",
+      "ai_summary_zh": "Ozon 在 12 月 28 日公告推出 /oauth2/token，支持 PKCE 和无浏览器应用的设备码登录，授权接口的请求和响应格式也有调整。FBS、FBP 和 FBO 发货单查询接口新增 selling_price，调用方可据此读取实际销售价格。公告未列出旧授权接口停用日期。",
+      "recommended_action": "核对授权客户端是否需要适配新接口的请求、响应和续期字段，并在发货单查询中验证 selling_price 的字段映射。",
+      "official_date": "2026-12-28",
+      "change_url": "https://t.me/OzonSellerAPI/757"
+    },
+    {
+      "event_id": "wildberries_release_notes-04d42f4a4d28::detail-1",
+      "content_hash": "3e3e6abaeff3a82d553557a3485f1728d24ce0b75de411bd119af2de94ada86c",
+      "platform_code": "wildberries",
+      "platform_label": "Wildberries",
+      "primary_tag_code": "finance_settlement",
+      "primary_tag_label": "财务/结算",
+      "status": "actionable_today",
+      "ai_summary_zh": "Wildberries 将在 2027 年 1 月 1 日日报和 1 月 1 至 3 日周报起，向中国、阿联酋、塔吉克斯坦和乌兹别克斯坦商家的报表列表返回 agencyVatSum。报表明细向这四国以及吉尔吉斯斯坦和土耳其商家返回 agencyVatAmount，用于反映代扣增值税。吉尔吉斯斯坦商家的旧明细字段 agencyVat 将于 2 月 2 日停用。",
+      "recommended_action": "按商家所属国家核对报表列表和明细的字段映射，并在 2 月 2 日前将吉尔吉斯斯坦商家的明细读取切换到 agencyVatAmount。",
+      "official_date": "2026-12-28",
+      "change_url": "https://t.me/wb_api_notifications/519"
+    },
+    {
+      "event_id": "tiktok_shop_changelog-063d3974d8db::detail-1",
+      "content_hash": "ced002f5a7b2ed91da7419538fd35b5a78438b61c0726bc004f1272c2ad1e488",
+      "platform_code": "tiktok_shop",
+      "platform_label": "TikTok Shop",
+      "primary_tag_code": "listing_product",
+      "primary_tag_label": "刊登/商品",
+      "status": "actionable_today",
+      "ai_summary_zh": "TikTok Shop 在 12 月 28 日的公告中说明，Recommend Category 自 12 月 3 日起调整了无推荐类目时的原因映射，返回字段和四个已知枚举保持原样。刊登应用可区分类目限制和服务错误，引导卖家检查类目、稍后重试或手动选择。原因缺失或为空时，应用不应据此判断商品能否刊登。",
+      "recommended_action": "检查 none_category_rec_reasons 的可选值处理，限制原因应提示卖家核对类目，服务异常可稍后重试，原因缺失或未知时允许手动选类目。",
+      "official_date": "2026-12-28",
+      "change_url": "https://partner.tiktokshop.com/docv2/page/p6y9rrp9"
+    },
+    {
+      "event_id": "tiktok_shop_changelog-063d3974d8db::detail-2",
+      "content_hash": "8310981dfb8a50b84cfe3fd31a247c87c5d2ed96cfc85da1bee453c0ae391854",
+      "platform_code": "tiktok_shop",
+      "platform_label": "TikTok Shop",
+      "primary_tag_code": "listing_product",
+      "primary_tag_label": "刊登/商品",
+      "status": "actionable_today",
+      "ai_summary_zh": "TikTok Shop 在 12 月 28 日的公告中说明，Get Category Attributes 自 12 月 10 日起返回可选的 cascade_type。刊登表单应保留基础必填规则，并仅在卖家所选值匹配且类型为 CascadeType_REQUIRED 时将相应条件属性标为必填。这项变更解释已有刊登规则，现有调用无需重新授权。",
+      "recommended_action": "使用卖家的实际选择重新计算条件必填状态，测试匹配的 REQUIRED、DEFAULT 和字段缺失或未知取值。",
+      "official_date": "2026-12-28",
+      "change_url": "https://partner.tiktokshop.com/docv2/page/ckd8oku4"
+    },
+    {
+      "event_id": "tiktok_shop_changelog-063d3974d8db::detail-3",
+      "content_hash": "31513191b53214c0abc3fa91513be020288a9d76569a853dd962d2d40ed121c4",
+      "platform_code": "tiktok_shop",
+      "platform_label": "TikTok Shop",
+      "primary_tag_code": "logistics_fulfillment",
+      "primary_tag_label": "物流/履约",
+      "status": "actionable_today",
+      "ai_summary_zh": "TikTok Shop 在 12 月 28 日通知，UniUni 暂停接收美国新货件，恢复时间另行通知。受影响的待取件订单应尽快改用承运商，并在卖家中心更新运单号和承运商，每次最多批量更新 50 单。在途订单可根据状态评估重发或退款。",
+      "recommended_action": "筛查受影响订单，为待取件包裹安排替代承运商并更新物流信息，按在途状态判断是否需要重发或退款。",
+      "official_date": "2026-12-28",
+      "change_url": "https://partner.tiktokshop.com/docv2/page/grcrmr0c"
+    }
+  ]
 }
